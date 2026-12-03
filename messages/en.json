@@ -1,0 +1,52 @@
+{
+  "Metadata": {
+    "description": "A personal archive of football shirts and writing on football, sports marketing, communications, film and music."
+  },
+  "Layout": {
+    "skip": "Skip to content",
+    "mainNavigation": "Main navigation",
+    "language": "Language",
+    "collection": "IOS Collection",
+    "stats": "Stats",
+    "blog": "Blog",
+    "backHome": "Back to home"
+  },
+  "Home": {
+    "eyebrow": "A personal archive · Football and culture",
+    "title": "A football shirt collection, and writing about what I love.",
+    "intro": "iosarchive has two parts: the shirt collection, and a blog on football, sports marketing, communications, film and music.",
+    "collectionTitle": "IOS Collection",
+    "collectionIntro": "La Liga, Serie A, Premier League, special and signed shirts, with stories and stats.",
+    "blogTitle": "Blog",
+    "blogIntro": "My own writing, reviews and interesting articles I have shared.",
+    "open": "Open",
+    "latest": "Latest writing",
+    "allPosts": "The whole blog",
+    "topics": {
+      "film": "Film",
+      "music": "Music",
+      "marketing": "Sports marketing",
+      "football": "Football",
+      "communications": "Communications"
+    },
+    "posts": {
+      "football": {
+        "title": "Why football remembers some shirts longer than some matches",
+        "excerpt": "Design, history and emotion: where a collector's obsession begins."
+      },
+      "marketing": {
+        "title": "The shirt sponsor: how a chest became ad space",
+        "excerpt": "A short history of one of the most visible tools in sports marketing."
+      },
+      "communications": {
+        "title": "How a club talks to its fans",
+        "excerpt": "Social media, campaigns and tone: what football communication can teach us."
+      }
+    }
+  },
+  "Preview": {
+    "collection": "The shirt archive and filters are coming in a later step.",
+    "stats": "Collection statistics will appear here once the archive is connected.",
+    "blog": "Categories and articles will appear here once the blog is connected."
+  }
+}
