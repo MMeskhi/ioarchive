@@ -32,7 +32,7 @@ Open [Georgian](http://localhost:3000/ka) or [English](http://localhost:3000/en)
 | `public/brand/` | Wordmark icon and shirt illustrations from the reference |
 | `src/sanity/`, `sanity.config.ts` | CMS schemas and Studio config |
 | `src/app/admin/` | Embedded Sanity Studio |
-| `src/app/api/revalidate/` | Planned signed publishing webhook |
+| `src/app/api/revalidate/` | Signed Sanity publishing webhook |
 
 ## Milestones
 
@@ -73,5 +73,25 @@ Open [Georgian](http://localhost:3000/ka) or [English](http://localhost:3000/en)
 - The homepage now reads the published shirt count and the three latest articles in the current language from Sanity.
 - Added canonical URLs, language alternates for available translations, social cards, `/robots.txt`, and `/sitemap.xml`. Set `NEXT_PUBLIC_SITE_URL` to the final public origin at deployment. Vercel's production hostname is used when that setting is absent on Vercel.
 - Verified the production build against the connected dataset and tested article queries with sample data. The connected dataset did not return a publishable article in either language during the build.
+
+### Step 5 · Deployment and publishing
+
+The production build and local webhook checks passed. Valid signed shirt and category events invalidate the corresponding cache groups. Unsigned requests, invalid signatures, and unrelated document types are rejected. The build also generated both language versions of a published shirt detail page.
+
+1. Import the GitHub repository in Vercel on the Hobby plan. Use the Next.js preset and Node.js 22 or later.
+2. Set `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`, and `SANITY_REVALIDATE_SECRET` in Vercel's Production environment. Use a randomly generated secret and keep it server-side. The first deployment can use its Vercel hostname.
+3. For a custom domain, add it in Vercel, copy the exact DNS records Vercel requests into Cloudflare as DNS only, and wait for domain verification and HTTPS. Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS origin and redeploy.
+4. In Sanity Manage, allow the final HTTPS origin in CORS with credentials enabled so the deployed Studio can sign in at `/admin`.
+5. Create a GROQ-powered Sanity webhook for the production dataset. Use POST to `https://<site>/api/revalidate`, select Create, Update, and Delete, keep draft and version events off, and set the same secret as in Vercel. Use the following filter and projection.
+
+```groq
+coalesce(after()._type, before()._type) in ["shirt", "club", "league", "article", "category"]
+```
+
+```groq
+{"_type": coalesce(after()._type, before()._type)}
+```
+
+Check the webhook delivery log for a 200 response after publishing or removing a shirt and article. Confirm the affected public pages and sitemap refresh in both languages without a redeploy. Leave the five-minute cache window as a fallback.
 
 Update this log and mark its milestone complete after each step is verified.
