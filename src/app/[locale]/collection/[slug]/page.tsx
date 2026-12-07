@@ -8,6 +8,7 @@ import { ShirtPhoto } from "@/components/collection/shirt-photo";
 import { localizedHref } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getCollection, getShirt } from "@/sanity/collection";
+import { publicMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -21,7 +22,11 @@ export async function generateMetadata({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   const shirt = await getShirt(slug, locale);
   if (!shirt) notFound();
-  return { title: localizedText(shirt.title, locale) };
+  return publicMetadata({
+    locale, path: `/collection/${encodeURIComponent(slug)}`, title: localizedText(shirt.title, locale),
+    description: [localizedText(shirt.club?.name, locale), shirt.seasonStartYear && seasonLabel(shirt.seasonStartYear)].filter(Boolean).join(" · ") || collectionCopy(locale).intro,
+    image: shirt.photos?.[0]?.url,
+  });
 }
 
 export default async function ShirtPage({ params }: Props) {

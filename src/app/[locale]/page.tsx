@@ -5,16 +5,19 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { localizedHref } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
+import { localizedText } from "@/components/collection/copy";
+import { getBlog } from "@/sanity/blog";
+import { getCollection } from "@/sanity/collection";
 
 const topics = ["film", "music", "marketing", "football", "communications"] as const;
-const latestPosts = ["football", "marketing", "communications"] as const;
-const previewShirtCount = 300;
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations("Home");
+  const [{ shirts }, { articles }] = await Promise.all([getCollection(), getBlog(locale)]);
+  const latestPosts = articles.slice(0, 3);
 
   return (
     <>
@@ -34,7 +37,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         >
           <div className="flex items-start justify-between gap-3">
             <span className="font-display text-[clamp(4.75rem,12vw,7.5rem)] leading-[0.9] font-extrabold text-lime">
-              {previewShirtCount}
+              {shirts.length}
             </span>
             <div aria-hidden="true" className="mr-[-0.5rem] flex w-2/5 max-w-50 justify-end">
               <Image className="h-auto w-[62%] shrink-0 rotate-[-8deg]" src="/brand/barcelona-shirt.svg" alt="" width={200} height={200} />
@@ -73,11 +76,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </Link>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,18.75rem),1fr))] gap-4">
+          {latestPosts.length === 0 && <p className="text-muted">{t("noPosts")}</p>}
           {latestPosts.map((post) => (
-            <article key={post} className="flex flex-col gap-3.5 rounded-2xl border border-line bg-white p-6">
-              <span className="self-start rounded-full bg-tag px-3 py-1 text-[0.8125rem] font-bold text-forest">{t(`topics.${post}`)}</span>
-              <h3 className="text-[1.375rem] leading-[1.3] font-extrabold">{t(`posts.${post}.title`)}</h3>
-              <p className="leading-[1.65] text-muted">{t(`posts.${post}.excerpt`)}</p>
+            <article key={post.slug} className="flex flex-col gap-3.5 rounded-2xl border border-line bg-white p-6">
+              {post.category && <span className="self-start rounded-full bg-tag px-3 py-1 text-[0.8125rem] font-bold text-forest">{localizedText(post.category.name, locale)}</span>}
+              <h3 className="text-[1.375rem] leading-[1.3] font-extrabold"><Link className="hover:underline" href={localizedHref(locale, `/blog/${encodeURIComponent(post.slug)}`)}>{post.title}</Link></h3>
+              {post.excerpt && <p className="leading-[1.65] text-muted">{post.excerpt}</p>}
             </article>
           ))}
         </div>

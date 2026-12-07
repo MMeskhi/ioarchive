@@ -20,7 +20,7 @@ export type Shirt = {
 const base = `_id, "slug": slug.current, title, club->{_id, name}, league->{_id, name},
   seasonStartYear, kitType, brand, signed, special`;
 
-export async function archiveQuery<T>(query: string, params: Record<string, string> = {}): Promise<T | null> {
+export async function archiveQuery<T>(query: string, params: Record<string, string> = {}, tag = "collection"): Promise<T | null> {
   const project = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
   if (!project) return null;
   const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
@@ -28,8 +28,8 @@ export async function archiveQuery<T>(query: string, params: Record<string, stri
   url.searchParams.set("perspective", "published");
   url.searchParams.set("query", query);
   for (const [key, value] of Object.entries(params)) url.searchParams.set(`$${key}`, JSON.stringify(value));
-  const response = await fetch(url, { next: { revalidate: 300, tags: ["collection"] } });
-  if (!response.ok) throw new Error(`Sanity collection query failed (${response.status})`);
+  const response = await fetch(url, { next: { revalidate: 300, tags: [tag] } });
+  if (!response.ok) throw new Error(`Sanity query failed (${response.status})`);
   return (await response.json() as { result: T }).result;
 }
 

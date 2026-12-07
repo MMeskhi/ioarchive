@@ -7,13 +7,15 @@ import { collectionCopy, localizedText } from "@/components/collection/copy";
 import { localizedHref } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { getCollection } from "@/sanity/collection";
+import { publicMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "Layout" });
-  return { title: t("collection") };
+  return publicMetadata({ locale, path: "/collection", title: t("collection"), description: collectionCopy(locale).intro });
 }
 
 export default async function CollectionPage({ params }: Props) {

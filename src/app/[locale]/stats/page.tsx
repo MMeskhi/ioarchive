@@ -5,13 +5,15 @@ import { collectionCopy, localizedText, seasonLabel } from "@/components/collect
 import { collectionSections } from "@/components/collection/sections";
 import { routing } from "@/i18n/routing";
 import { getCollection } from "@/sanity/collection";
+import { publicMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "Layout" });
-  return { title: t("stats") };
+  return publicMetadata({ locale, path: "/stats", title: t("stats"), description: collectionCopy(locale).statsIntro });
 }
 
 export default async function StatsPage({ params }: Props) {

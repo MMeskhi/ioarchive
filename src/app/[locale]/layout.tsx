@@ -7,6 +7,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/layout/site-header";
 import { routing } from "@/i18n/routing";
+import { publicMetadata } from "@/lib/seo";
 
 type LocaleProps = {
   params: Promise<{ locale: string }>;
@@ -22,6 +23,7 @@ export async function generateMetadata({ params }: LocaleProps): Promise<Metadat
   const t = await getTranslations({ locale, namespace: "Metadata" });
 
   return {
+    ...publicMetadata({ locale, title: "iosarchive", description: t("description") }),
     title: { default: "iosarchive", template: "%s | iosarchive" },
     description: t("description"),
     icons: { icon: "/brand/mark.svg" },

@@ -25,7 +25,7 @@ Open [Georgian](http://localhost:3000/ka) or [English](http://localhost:3000/en)
 
 | Path | Purpose |
 | --- | --- |
-| `src/app/[locale]/` | Homepage, collection, shirt details, stats, and temporary blog preview |
+| `src/app/[locale]/` | Homepage, collection, shirt details, stats, blog, and articles |
 | `src/components/layout/` | Shared navigation and language switcher |
 | `src/i18n/`, `src/proxy.ts` | Locale configuration, URL helpers, and Georgian default |
 | `messages/` | Georgian and English interface copy and homepage sample content |
@@ -57,7 +57,7 @@ Open [Georgian](http://localhost:3000/ka) or [English](http://localhost:3000/en)
 
 - Added the five content schemas, bilingual Portable Text, and image fields with localized alt text. Sanity manages sign-in and write permissions for the Studio at `/admin`.
 - Verified that all five document schemas compile, the production build passes, and `/admin` and its nested routes show setup instructions before a project is connected.
-- To connect the Studio, create or select a project in [Sanity Manage](https://www.sanity.io/manage). Copy `.env.example` to `.env.local`, enter the project ID, and set the dataset name if it differs from `production`.
+- To connect the Studio, create or select a project in [Sanity Manage](https://www.sanity.io/manage). Set `NEXT_PUBLIC_SANITY_PROJECT_ID` and `NEXT_PUBLIC_SANITY_DATASET` in `.env.local`. The dataset defaults to `production`.
 - In the project's API settings, add the local app origin (for example, `http://localhost:3000`) to CORS origins with credentials enabled. Restart the app, visit `/admin`, and sign in with a project account that can edit content.
 - The live checkpoint is to publish a shirt and an article, including a photo and a rich-text body, using the connected Studio.
 
@@ -66,5 +66,12 @@ Open [Georgian](http://localhost:3000/ka) or [English](http://localhost:3000/en)
 - Added bilingual collection accordions, shareable league, club, season, kit type, signed, and special filters, shirt detail pages with photos and rich-text stories, and the Stats page.
 - Collection and stats read published Sanity records. Signed and special sections may overlap with league sections while the overall total counts each shirt once. Pages use a five-minute revalidation window before the publish webhook is added.
 - The production build and route checks passed against the connected dataset. Queries also passed with sample data. The connected dataset returned no published shirts with a slug, so the live populated archive still needs verification.
+
+### Step 4 · Blog and SEO
+
+- Added localized category accordions and article pages for essays, reviews, stories, and shared articles with source attribution. Each language lists articles with a title and body in that language.
+- The homepage now reads the published shirt count and the three latest articles in the current language from Sanity.
+- Added canonical URLs, language alternates for available translations, social cards, `/robots.txt`, and `/sitemap.xml`. Set `NEXT_PUBLIC_SITE_URL` to the final public origin at deployment. Vercel's production hostname is used when that setting is absent on Vercel.
+- Verified the production build against the connected dataset and tested article queries with sample data. The connected dataset did not return a publishable article in either language during the build.
 
 Update this log and mark its milestone complete after each step is verified.
