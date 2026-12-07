@@ -4,7 +4,7 @@ A Georgian-first, bilingual personal blog and football shirt archive. The site c
 
 ## Run locally
 
-Use Node.js 20.9 or later and npm.
+Use Node.js 22.12 or later and npm.
 
 ```sh
 npm ci
@@ -25,13 +25,14 @@ Open [Georgian](http://localhost:3000/ka) or [English](http://localhost:3000/en)
 
 | Path | Purpose |
 | --- | --- |
-| `src/app/[locale]/` | Public layout, homepage, and temporary section previews |
+| `src/app/[locale]/` | Homepage, collection, shirt details, stats, and temporary blog preview |
 | `src/components/layout/` | Shared navigation and language switcher |
 | `src/i18n/`, `src/proxy.ts` | Locale configuration, URL helpers, and Georgian default |
 | `messages/` | Georgian and English interface copy and homepage sample content |
 | `public/brand/` | Wordmark icon and shirt illustrations from the reference |
-| `src/sanity/`, `sanity.config.ts` | Planned CMS schemas, queries, images, and Studio config |
-| `src/app/admin/`, `src/app/api/revalidate/` | Planned Studio and signed webhook endpoints |
+| `src/sanity/`, `sanity.config.ts` | CMS schemas and Studio config |
+| `src/app/admin/` | Embedded Sanity Studio |
+| `src/app/api/revalidate/` | Planned signed publishing webhook |
 
 ## Milestones
 
@@ -51,5 +52,19 @@ Open [Georgian](http://localhost:3000/ka) or [English](http://localhost:3000/en)
 - Added a sliding KA/EN indicator. Verified both directions on desktop and mobile, plus keyboard navigation with reduced motion.
 - Added a sliding lime highlight for the main navigation. Verified that it follows the active section in both languages, realigns on resize, and moves instantly with reduced motion.
 - The next step is the five Sanity schemas and the authenticated Studio at `/admin`.
+
+### Step 2 · Sanity and admin
+
+- Added the five content schemas, bilingual Portable Text, and image fields with localized alt text. Sanity manages sign-in and write permissions for the Studio at `/admin`.
+- Verified that all five document schemas compile, the production build passes, and `/admin` and its nested routes show setup instructions before a project is connected.
+- To connect the Studio, create or select a project in [Sanity Manage](https://www.sanity.io/manage). Copy `.env.example` to `.env.local`, enter the project ID, and set the dataset name if it differs from `production`.
+- In the project's API settings, add the local app origin (for example, `http://localhost:3000`) to CORS origins with credentials enabled. Restart the app, visit `/admin`, and sign in with a project account that can edit content.
+- The live checkpoint is to publish a shirt and an article, including a photo and a rich-text body, using the connected Studio.
+
+### Step 3 · Collection and stats
+
+- Added bilingual collection accordions, shareable league, club, season, kit type, signed, and special filters, shirt detail pages with photos and rich-text stories, and the Stats page.
+- Collection and stats read published Sanity records. Signed and special sections may overlap with league sections while the overall total counts each shirt once. Pages use a five-minute revalidation window before the publish webhook is added.
+- The production build and route checks passed against the connected dataset. Queries also passed with sample data. The connected dataset returned no published shirts with a slug, so the live populated archive still needs verification.
 
 Update this log and mark its milestone complete after each step is verified.

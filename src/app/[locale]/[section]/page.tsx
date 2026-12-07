@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { localizedHref } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
-const sections = ["collection", "stats", "blog"] as const;
+const sections = ["blog"] as const;
 type Section = (typeof sections)[number];
 type SectionProps = { params: Promise<{ locale: string; section: string }> };
 
